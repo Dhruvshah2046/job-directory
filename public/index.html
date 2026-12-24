@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HireNGO | Job directory</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&family=Material+Symbols+Outlined&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell nav">
+      <a class="brand" href="/"><span class="brand-icon material" aria-hidden="true">work</span>HireNGO</a>
+      <a class="nav-link" href="/">Job directory</a>
+    </div>
+  </header>
+  <section class="hero" id="hero">
+    <div class="shell">
+      <h1>NGO job openings</h1>
+      <p>Browse jobs by city, cause or job type.</p>
+    </div>
+  </section>
+  <main class="shell" id="main">
+    <div id="directory" class="layout">
+      <section class="filter-bar" aria-label="Filter jobs">
+        <div class="filter-title"><span class="material" aria-hidden="true">tune</span><h2>Filter jobs</h2></div>
+        <div class="filter-fields">
+          <div><label for="cause">Cause</label><select id="cause"><option value="">All causes</option></select></div>
+          <div><label for="city">City</label><select id="city"><option value="">All cities</option></select></div>
+          <div><label for="jobType">Job type</label><select id="jobType"><option value="">All types</option></select></div>
+          <button id="reset" class="text-button" disabled>Clear filters</button>
+        </div>
+      </section>
+      <section class="results" aria-label="Job results">
+        <div class="results-head"><h2>Open positions</h2><span id="count" aria-live="polite"></span></div>
+        <div id="cards" aria-live="polite"></div>
+        <nav id="pagination" aria-label="Job pages"></nav>
+      </section>
+    </div>
+    <section id="details" hidden></section>
+    <section id="application" hidden>
+      <a id="backToJob" class="back-link" href="/">← Back to job details</a>
+      <article class="detail-panel">
+        <p class="eyebrow">Application</p>
+        <h1>Apply for this role</h1>
+        <p id="applyRole"></p>
+        <form id="applyForm" class="application-form">
+          <label for="fullName">Full name</label>
+          <input id="fullName" autocomplete="name" required>
+          <label for="email">Email address</label>
+          <input id="email" type="email" autocomplete="email" required>
+          <label for="intro">Short introduction (optional)</label>
+          <textarea id="intro"></textarea>
+          <p class="demo-note">Demo only. Your information is not sent or saved.</p>
+          <button class="action primary" type="submit">Submit demo application</button>
+        </form>
+        <div id="confirmation" class="confirmation" role="status" hidden>
+          <h2>Demo application complete</h2>
+          <p>No information was sent or saved.</p>
+          <a class="action" href="/">Browse jobs</a>
+        </div>
+      </article>
+    </section>
+  </main>
+  <footer><div class="shell">HireNGO · Job directory</div></footer>
+</body>
+</html>
