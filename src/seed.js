@@ -29,7 +29,7 @@ try {
       applyUrl: 'https://example.org/'
     }, $set: { city } }, { upsert: true });
   }
-  console.log('Sample jobs are ready. Replace example application links before publishing.');
+  console.log('Sample jobs are ready.');
 } catch (error) {
   console.error(error.message);
   process.exitCode = 1;

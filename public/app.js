@@ -129,6 +129,7 @@ async function showApplication(id) {
     const job = await getJSON('/api/jobs/' + encodeURIComponent(id));
     $('backToJob').href = '/jobs/' + job._id;
     $('applyRole').textContent = job.title + ' - ' + job.organization;
+    document.title = 'Apply | HireNGO';
     $('applyForm').hidden = false;
     $('applyForm').addEventListener('submit', event => {
       event.preventDefault();

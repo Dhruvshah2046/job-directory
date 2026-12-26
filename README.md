@@ -8,7 +8,7 @@ Install Node.js 20+ and have a MongoDB instance available locally or through a h
 
 1. Run `npm install` in this folder.
 2. Copy `.env.example` to `.env` and set `MONGODB_URI` to your MongoDB connection string.
-3. Run `npm run seed` to insert fictional sample jobs. Re-running the seed leaves existing matching listings unchanged.
+3. Run `npm run seed` to insert fictional sample jobs. Re-running it updates the city on matching sample listings.
 4. Run `npm run dev` and open http://localhost:3000.
 
 Use `npm start` to run without file watching. Set `PORT` in `.env` to change the port.
@@ -21,7 +21,7 @@ Use `npm start` to run without file watching. Set `PORT` in `.env` to change the
 | `GET /api/jobs/filters` | Return available causes, cities and job types. |
 | `GET /api/jobs/:id` | Return one job or a 404 response. |
 
-The list response contains `jobs`, `page`, `limit`, `total` and `pages`. For example, `/api/jobs?city=London&page=1&limit=6`.
+The list response contains `jobs`, `page`, `limit`, `total` and `pages`. For example, `/api/jobs?city=Mumbai&page=1&limit=6`.
 
 ## Listings
 
